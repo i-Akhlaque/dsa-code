@@ -1,0 +1,20 @@
+from collections import Counter
+
+def top_k_frequent(nums, k):
+    freq = Counter(nums)
+    n = len(nums)
+    # buckets: index = frequency, value = list of numbers
+    buckets = [[] for _ in range(n+1)]
+    for num, c in freq.items():
+        buckets[c].append(num)
+    res = []
+    # iterate frequencies high -> low
+    for f in range(n, 0, -1):
+        for num in buckets[f]:
+            res.append(num)
+            if len(res) == k:
+                return res
+    return res
+
+# Example
+print(top_k_frequent([1,1,1,2,2,3], 2))  # [1,2] (order may vary)
